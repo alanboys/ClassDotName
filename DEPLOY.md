@@ -20,3 +20,17 @@
 
 先执行 `node migrate-gitee.cjs` 核对来源和目标，再执行 `node migrate-gitee.cjs --apply` 上传及回读校验。账号密码哈希及权限配置如果已经存在，应通过主机持久卷迁移 `CLASSBOOK_USERS_FILE`，不要提交到代码或名册仓库。切换前暂停旧站改动，确认新站读取 Gitee 最新数据后再恢复操作。
 
+
+## 容器部署
+
+在支持 Docker 的主机从私有代码仓库构建镜像：
+
+```sh
+docker build -t classdotname .
+docker volume create classdotname-data
+docker run -d --name classdotname --restart unless-stopped \
+  --env-file /secure/classdotname.env \
+  -p 127.0.0.1:8080:8080 -v classdotname-data:/data classdotname
+```
+
+通过 HTTPS 反向代理将站点域名转发到 127.0.0.1:8080。托管平台可改用自身的端口和 HTTPS 入口，并将持久卷挂载到 /data。首次启动时在主机的密钥配置中填写管理员账号和密码。使用 GitHub 线上名册时仅设置 GITHUB_DATA_TOKEN。已将最新名册迁到 Gitee 后，设置 GITEE_DATA_REPO 和 GITEE_DATA_TOKEN。令牌及密码保存在主机的密钥配置中。
