@@ -20,6 +20,15 @@ parts.push(header,body);dir.push(entry);size+=entry.length;offset+=header.length
 }
 return new Blob([...parts,...dir,new Uint8Array([...long(0x06054b50),...pack(0,0,dir.length,dir.length),...long(size),...long(offset),0,0])],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'})
 }
+function compareStudentStatus(a,b){
+  const rank = status => {
+    if(status==='在学')return 0
+    if(status==='过期')return 1
+    if(status==='退课'||status==='退班')return 2
+    return 3
+  }
+  return rank(a.status)-rank(b.status)
+}
 function monthLogs(g,month){
 let weekdays=timetable(g).filter(t=>/^周[一二三四五六日]$/.test(t[0])).map(t=>'日一二三四五六'.indexOf(t[0][1]))
 let dates=new Map()
@@ -55,7 +64,7 @@ let styles=Array.from({length:width},(_,i)=>i<5||i>=width-3?7:8)
 line(['序号','姓名','英文名','小名','联系方式',...dates.map((_,i)=>'第'+(i+1)+'次'),...marks],styles,20)
 line(['','','','','',...dates],styles.map(v=>v===8?10:7),18)
 let totals=Array(width).fill(0),n=0
-for(let [id,p] of people){
+for(let [id,p] of [...people].sort((a,b)=>compareStudentStatus(a[1],b[1]))){
 let values=days.map(d=>d.get(id)||'')
 let counts=marks.map(m=>values.filter(v=>v===m).length)
 values.forEach((v,i)=>{if(v==='正常')totals[i+5]++})
