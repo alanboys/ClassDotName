@@ -12,17 +12,15 @@ const rules = [['timetable','setupSchedule'],['classInfo','counts'],['remaining'
   return script.slice(start,end)
 }).join('\n')
 new vm.Script(rules)
-const gitee = Boolean(process.env.GITEE_DATA_REPO)
-const token = gitee ? process.env.GITEE_DATA_TOKEN : process.env.GITHUB_DATA_TOKEN
+const token = process.env.GITEE_DATA_TOKEN
 const userFile = path.resolve(process.env.CLASSBOOK_USERS_FILE || './private/users.json')
 const port = Number(process.env.PORT || 8080)
 const secure = process.env.CLASSBOOK_LOCAL_HTTP !== '1'
 const idle = 7200000
 const sessions = new Map(), attempts = new Map()
 const roles = ['admin','instructor','teacher','parent']
-const repository = gitee
-  ? 'https://gitee.com/api/v5/repos/'+process.env.GITEE_DATA_REPO.split('/').map(encodeURIComponent).join('/')
-  : 'https://api.github.com/repos/alanboys/dianming-data'
+const repoName = process.env.GITEE_DATA_REPO || 'alan_qiankun/ClassDotName'
+const repository = 'https://gitee.com/api/v5/repos/'+repoName.split('/').map(encodeURIComponent).join('/')
 const empty = {classes:[],students:[],schedules:[],rolls:[]}
 let users
 function hash(password,salt=crypto.randomBytes(16).toString('hex')){
@@ -37,7 +35,7 @@ function saveUsers(next){
 function fail(status,message){throw Object.assign(new Error(message),{status})}
 function cleanUser({id,account,role,groups,enabled}){return {id,account,role,groups,enabled}}
 function init(){
-  if(!token)throw Error(gitee?'Set GITEE_DATA_TOKEN':'Set GITHUB_DATA_TOKEN')
+  if(!token)throw Error('Set GITEE_DATA_TOKEN')
   if(fs.existsSync(userFile))users=JSON.parse(fs.readFileSync(userFile,'utf8'))
   else{
     const account=process.env.CLASSBOOK_ADMIN_ACCOUNT?.trim(),password=process.env.CLASSBOOK_ADMIN_PASSWORD
@@ -46,14 +44,13 @@ function init(){
   }
 }
 async function repositoryRequest(url,options={}){
-  const result=await fetch(url,{...options,signal:AbortSignal.timeout(12000),redirect:'error',headers:{Authorization:'Bearer '+token,Accept:'application/vnd.github+json','Content-Type':'application/json'}})
+  const result=await fetch(url,{...options,signal:AbortSignal.timeout(12000),redirect:'error',headers:{Authorization:'Bearer '+token,Accept:'application/json','Content-Type':'application/json'}})
   if(!result.ok)fail(result.status===409||result.status===422?409:502,'私有仓库请求失败')
   return result.json()
 }
 async function readData(){
   if(!(await repositoryRequest(repository)).private)fail(503,'名册仓库必须为私有')
-  const files=await repositoryRequest(repository+'/contents')
-  if(!files.some(f=>f.name==='classbook.json'))return {sha:'',value:structuredClone(empty)}
+
   const file=await repositoryRequest(repository+'/contents/classbook.json')
   const blob=file.content?file:await repositoryRequest(repository+'/git/blobs/'+file.sha)
   const value=JSON.parse(Buffer.from(blob.content,'base64').toString('utf8'))
@@ -191,7 +188,7 @@ async function handle(req,res){
       if(snapshot.sha!==input.sha)fail(409,'数据版本已更新')
       if(!Array.isArray(input.value?.students)||!Array.isArray(input.value?.classes)||!Array.isArray(input.value.rolls||[]))fail(400,'名册格式无效')
       const value=u.role==='admin'?input.value:u.role==='instructor'?instructorUpdate(snapshot.value,input.value):teacherUpdate(snapshot.value,{...input.value,rolls:input.value.rolls||[]})
-      const r=await repositoryRequest(repository+'/contents/classbook.json',{method:gitee&&!snapshot.sha?'POST':'PUT',body:JSON.stringify({message:'Update classbook',sha:snapshot.sha||undefined,content:Buffer.from(JSON.stringify(value)).toString('base64')})})
+      const r=await repositoryRequest(repository+'/contents/classbook.json',{method:'PUT',body:JSON.stringify({message:'Update classbook',sha:snapshot.sha||undefined,content:Buffer.from(JSON.stringify(value)).toString('base64')})})
       return send({sha:r.content.sha,value:filtered(value,u)})
     }
     fail(404,'页面不存在')
