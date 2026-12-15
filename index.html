@@ -71,7 +71,7 @@ body:has(#weekly:not([hidden])){background:#edf3f8}
 <p>月表中空白表示无点名记录。点名后自动暂存，点错可撤销。全班点完请在底部确认。</p>
 <div id=sheet></div><div id=finish class=actions></div></section>
 <footer>数据仅保存在当前浏览器，清除网站数据前请先备份。 <button class=link id=backup>导出备份</button><button class=link id=restore>恢复备份</button><input hidden type=file id=file accept=".json"></footer></main>
-<dialog id=sendBox><form id=sendForm><h2>上传到私有仓库</h2><p id=sendCount></p><label>GitHub 精细权限令牌<input type=password autocomplete=off required id=sendToken></label><p>仅用于此次上传，不保存在本地。</p><button type=button id=stopSend>取消</button> <button class=primary id=sendNow>确认上传</button></form></dialog><dialog id=box><form id=form><h2 id=heading></h2><div id=fields></div><div class=actions><button type=button id=cancel>取消</button><button class=primary id=save>保存</button></div></form></dialog>
+<dialog id=sendBox><form id=sendForm><h2>上传到私有仓库</h2><p id=sendCount></p><label>Gitee 私人令牌<input type=password autocomplete=off required id=sendToken></label><p>仅用于此次上传，不保存在本地。</p><button type=button id=stopSend>取消</button> <button class=primary id=sendNow>确认上传</button></form></dialog><dialog id=box><form id=form><h2 id=heading></h2><div id=fields></div><div class=actions><button type=button id=cancel>取消</button><button class=primary id=save>保存</button></div></form></dialog>
 <script>
 const $=id=>document.getElementById(id),key='classbook-v1'
 let data=JSON.parse(localStorage.getItem(key)||'{"classes":[],"students":[]}'),current='',submit
@@ -589,31 +589,48 @@ $('sendForm').onsubmit=async e=>{
 e.preventDefault()
 let token=$('sendToken').value.trim(),expired=false,sha=''
 $('sendToken').value=''
-if(!token.startsWith('github_pat_'))return alert('请使用精细权限令牌')
+if(!token||/^(github_|gh[pousr]_)/i.test(token))return alert('请输入 Gitee 私人令牌')
 $('sendNow').disabled=true
 try{
-const repo='https://api.github.com/repos/alanboys/dianming-data',path=repo+'/contents/classbook.json'
-async function api(url,opts={},raw=false){
-let r=await fetch(url,{...opts,cache:'no-store',redirect:'error',headers:{Authorization:'Bearer '+token,Accept:raw?'application/vnd.github.raw+json':'application/vnd.github+json','Content-Type':'application/json'}})
-if(expired)throw Error('会话已结束');if(!r.ok)throw Object.assign(Error('GitHub '+r.status),{status:r.status})
-return r.json()
+const repo='https://gitee.com/api/v5/repos/alan_qiankun/ClassDotName'
+const path=repo+'/contents/classbook.json'
+async function api(url,opts={}){
+  const headers={Authorization:'Bearer '+token,Accept:'application/json'}
+  if(opts.body)headers['Content-Type']='application/json'
+  const response=await fetch(url,{...opts,headers,cache:'no-store',redirect:'error',credentials:'omit',referrerPolicy:'no-referrer'})
+  if(expired)throw Error('会话已结束')
+  if(!response.ok){
+    const messages={401:'Gitee 令牌无效或已过期',403:'请检查令牌的仓库权限',404:'请检查私有仓库和名册访问权限',429:'请求过于频繁，请稍后重试'}
+    throw Object.assign(Error(messages[response.status]||'Gitee '+response.status),{status:response.status})
+  }
+  return response.json()
 }
 async function readCloud(){
-let info=await api(repo)
-if(!info.private)throw Error('同步仓库必须为私有')
-let file
-try{file=await api(path)}catch(e){if(e.status===404&&!sha)return {sha:'',value:{classes:[],students:[],schedules:[]}};throw e}
-if(file.sha===sha)return {sha}
-let value=file.content?JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(file.content),c=>c.charCodeAt(0)))):await api(repo+'/git/blobs/'+file.sha,{},true)
-if(!Array.isArray(value.classes)||!Array.isArray(value.students))throw Error('数据格式无效')
-return {sha:file.sha,value}
+  const info=await api(repo)
+  if(info.private!==true)throw Error('名册仓库必须为私有')
+  const file=await api(path+'?ref=master')
+  if(!file.sha)throw Error('未取得名册版本')
+  if(file.sha===sha)return {sha}
+  const blob=file.content?file:await api(repo+'/git/blobs/'+encodeURIComponent(file.sha))
+  const bytes=Uint8Array.from(atob(blob.content),c=>c.charCodeAt(0))
+  const value=JSON.parse(new TextDecoder().decode(bytes))
+  if(!Array.isArray(value.classes)||!Array.isArray(value.students))throw Error('名册格式无效')
+  return {sha:file.sha,value}
 }
-
+async function writeCloud(content,version){
+  if(!version)throw Error('请先读取名册')
+  const info=await api(repo)
+  if(info.private!==true)throw Error('名册仓库必须为私有')
+  const body=JSON.stringify({branch:'master',message:'Update classbook',content,sha:version})
+  const result=await api(path,{method:'PUT',body})
+  if(!result.content?.sha)throw Error('未取得保存版本，请重新连接核对')
+  return result
+}
 let remote=await readCloud()
 if(remote.sha&&!confirm('云端已有 '+remote.value.students.length+' 名学生。上传将用当前电脑的全部数据覆盖云端，确定继续？'))return
 let bytes=new TextEncoder().encode(JSON.stringify(data)),bin=''
 for(let i=0;i<bytes.length;i+=16384)bin+=String.fromCharCode(...bytes.subarray(i,i+16384))
-let result=await api(path,{method:'PUT',body:JSON.stringify({message:'Import local classbook',content:btoa(bin),sha:remote.sha||undefined})})
+let result=await writeCloud(btoa(bin),remote.sha)
 if(!result.content.sha)throw Error('未取得上传结果')
 $('sendBox').close();alert('上传成功。请在其他电脑打开在线版，返回首页等待同步或刷新。')
 }catch(err){alert('上传失败，请检查访问令牌、网络和云端版本。'+err.message)}
