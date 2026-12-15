@@ -60,7 +60,7 @@ body:has(#weekly:not([hidden])){background:#edf3f8}
 @media print{body:has(#weekly:not([hidden])) :is(header,footer,.weekTools){display:none}#weekly{print-color-adjust:exact}.weekDay{grid-template-columns:54px 1fr;break-inside:avoid;gap:8px;padding-top:8px}.weekCards{grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}.weekCard{font-size:9pt;padding:5px;line-height:1.3}.weekCard h3,.dayName,.weekCard small{font-size:9pt}.weekTitle h1{font-size:15pt}}
 .weekTeacher{color:var(--ink);font-weight:600;margin-bottom:5px;font-size:.94em}.weekHeading{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}.teacherName{margin-left:auto;font-weight:bold}.weekTime{width:100%;font-size:.88em;white-space:pre-line}.dayName{font-size:15px;line-height:1.4;padding:10px 5px;text-wrap:balance}@media(max-width:650px){.dayName{font-size:14px;padding:6px 8px}}@media print{.dayName{font-size:9pt;padding:6px 10px}}#renewRows{background:white;border-radius:16px}#renewRows .rollrow{flex-wrap:wrap}#renewRows label{margin:0}</style>
 <header><svg width="38" height="38" viewBox="0 0 38 38"><rect width="38" height="38" rx="11" fill="#485cdb"/><path d="M7 10Q13 8 19 12Q25 8 31 10V27Q25 25 19 29Q13 25 7 27ZM19 12V29" fill="none" stroke="white" stroke-width="2"/></svg>班级名册<small id=cloud>尚未连接</small><button id=retry hidden>重试同步</button><button id=logout hidden>退出</button></header>
-<section id=login style="max-width:480px;margin:8vh auto;background:white;padding:28px;border-radius:18px"><h1>登录班级名册</h1><form id=connect><label>账号或手机号<input id=account autocomplete=username required></label><label>密码<input id=password type=password autocomplete=current-password required></label><button class=primary id=go>登录</button></form><p id=notice role=status></p></section><main hidden><section id=userPage hidden><div class=row><h1>用户管理</h1><button id=closeUsers>返回学生管理</button></div><div id=userRows></div><button id=newUser class=primary>添加用户</button></section><section id=migration hidden style="background:#e8efff;padding:20px;border-radius:14px;margin-bottom:20px"><h3>从本地版迁移数据</h3><p>请在原电脑、原浏览器打开本地版，点击页面底部的“导出备份”。然后在这里选择刚导出的 JSON 文件，确认后等待顶部显示“已同步”。</p><button class=primary id=importLocal>选择本地名册备份</button></section><section id=weekly hidden><div class="row weekTools"><button id=exitWeek>← 返回学生管理</button><select id=scope aria-label="名单范围"><option value="all">全部学生</option><option value="active">仅在学</option></select><button id=printWeek>打印课表</button></div><div class=weekTitle><h1>双语班级每周课程与学生名单</h1><div id=weekStats></div></div><div id=weekRows></div></section><section hidden id=renewPage><div class=row><h1>续费列表</h1><button id=closeRenew>返回学生管理</button></div><p>显示剩余 2 次及以下的学员，不含退班。续费后在原有余课上追加，过期学员恢复在学。</p><div id=renewRows></div></section><section hidden id=profile><button id=returnList>← 返回学生管理</button></section><section id=directory><div class=row><h1>学生管理</h1><button hidden id=uploadData>上传数据</button><button hidden id=downloadData>下载数据</button><button id=renewals>续费列表</button><button id=openWeek>每周课表</button><button id=roll class=active>课堂点名</button><button id=userAdmin hidden>用户管理</button><button id=settings>班级设置</button><button id=create>＋ 新建班级</button><button class=primary id=add>＋ 添加学生</button></div>
+<section id=login style="max-width:540px;margin:8vh auto;background:white;padding:28px;border-radius:18px"><h1>连接班级名册</h1><p>使用仅限 alanboys/dianming-data 的 GitHub 精细权限令牌。只需开启 Contents 读写权限。当前标签页刷新后保持连接，退出或连续两小时无操作后需重新连接。请在可信电脑上使用。</p><a href="https://github.com/settings/personal-access-tokens/new?name=Classbook&target_name=alanboys&contents=write" target="_blank" rel="noreferrer">在 GitHub 创建令牌</a><form id=connect><label>访问令牌<input type=password autocomplete=off required id=token></label><button class=primary id=go>连接并同步</button></form><p id=notice></p></section><main hidden><section id=migration hidden style="background:#e8efff;padding:20px;border-radius:14px;margin-bottom:20px"><h3>从本地版迁移数据</h3><p>请在原电脑、原浏览器打开本地版，点击页面底部的“导出备份”。然后在这里选择刚导出的 JSON 文件，确认后等待顶部显示“已同步”。</p><button class=primary id=importLocal>选择本地名册备份</button></section><section id=weekly hidden><div class="row weekTools"><button id=exitWeek>← 返回学生管理</button><select id=scope aria-label="名单范围"><option value="all">全部学生</option><option value="active">仅在学</option></select><button id=printWeek>打印课表</button></div><div class=weekTitle><h1>双语班级每周课程与学生名单</h1><div id=weekStats></div></div><div id=weekRows></div></section><section hidden id=renewPage><div class=row><h1>续费列表</h1><button id=closeRenew>返回学生管理</button></div><p>显示剩余 2 次及以下的学员，不含退班。续费后在原有余课上追加，过期学员恢复在学。</p><div id=renewRows></div></section><section hidden id=profile><button id=returnList>← 返回学生管理</button></section><section id=directory><div class=row><h1>学生管理</h1><button hidden id=uploadData>上传数据</button><button hidden id=downloadData>下载数据</button><button id=renewals>续费列表</button><button id=openWeek>每周课表</button><button id=roll class=active>课堂点名</button><button id=settings>班级设置</button><button id=create>＋ 新建班级</button><button class=primary id=add>＋ 添加学生</button></div>
 <input type=search id=search placeholder="搜索中文姓名或英文名" aria-label="搜索学生">
 <nav id=tabs></nav><div class=row><div id=count></div><select id=filter aria-label="按人员状态筛选"><option value="">全部状态</option><option>在学</option><option>过期</option><option>退班</option><option>未设置</option></select><div id=manage></div></div><section id=grid></section>
 </section>
@@ -172,7 +172,7 @@ if(!$('weekly').hidden)drawWeek()
 let {classes,students}=data,q=$('search').value.trim().toLowerCase()
 for(let id of ['tabs','grid','manage'])$(id).replaceChildren()
 for(let c of ['',...classes])el($('tabs'),'button',(c||'全部班级')+' · '+students.filter(s=>!c||s.group===c).length,c===current?'active':'',()=>{current=c;render()})
-if(current&&me?.role==='admin'){
+if(current){
 el($('manage'),'button','班级设置','link',()=>group(current))
 el($('manage'),'button','删除班级','link danger',()=>{if(students.some(s=>s.group===current))return alert('请先将班内学生转班或移除。');if(confirm('删除空班级“'+current+'”？')&&persist({...data,schedules:data.schedules?.filter(t=>t.group!==current),classes:classes.filter(c=>c!==current)})){current='';render()}})
 }
@@ -184,7 +184,7 @@ let head=el($('grid'),'div','','columns')
 for(let text of ['头像','姓名 / 英文名','班级','学习状态',''])el(head,'span',text)
 }
 for(let s of list){
-let row=el($('grid'),'button','','person',()=>{if(me.role==='admin')student(s);else if(me.role==='instructor')viewStudent(s)})
+let row=el($('grid'),'button','','person',()=>student(s))
 portrait(row,s)
 let names=el(row,'span','')
 el(names,'strong',s.name||s.en)
@@ -253,7 +253,7 @@ return '阶段：'+(t.stage||'未设置')+'　当前'+(t.lesson?'第 '+t.lesson+
 }
 function times(g){return timetable(g).map(([d,a,b])=>d?d+' '+a+'–'+b:'待定').join('　 · 　')}
 $('settings').onclick=()=>{
-if(!data.classes.length)return me?.role==='admin'?group():alert('暂无班级')
+if(!data.classes.length)return group()
 modal('班级设置','<p>选择班级，修改老师、课表和课程进度。</p>',()=>false)
 $('save').hidden=true
 for(let g of data.classes){
@@ -288,12 +288,6 @@ if(old){
 let reset=el($('fields'),'label','开启新一期（重置班级课次及未续费学员的已用课时，保留已续费余额和考勤）')
 let box=el(reset,'input','');box.type='checkbox';box.id='newTerm';box.style.width='auto'
 }
-}
-function viewStudent(s){
-let d=document.createElement('dialog');document.body.append(d)
-portrait(d,s);el(d,'h2',[s.name,s.en].filter(Boolean).join(' / '))
-for(let value of [s.group,s.status,s.nickname,s.phone,description(s.group),times(s.group),classInfo(s.group).teacher,balanceText(s,classInfo(s.group).term)])if(value)el(d,'p',value)
-el(d,'button','关闭','',()=>d.close());d.onclose=()=>d.remove();d.showModal()
 }
 function student(s){if(!data.classes.length)return group()
 let photo=s?.photo||''
@@ -547,28 +541,54 @@ $('back').onclick=()=>{$('attendance').hidden=true;$('directory').hidden=false;r
 
 
 
-let sha='',dirty=false,busy=false,conflict=false,connected=false,expired=false,me=null,last=Date.now(),sentActivity=0
-const limit=7200000
-function checkIdle(){if(connected&&Date.now()-last>=limit){signout();return false}return !expired}
-async function signout(){expired=true;connected=false;try{await api('/api/logout',{method:'POST'})}finally{location.reload()}}
-for(let type of ['pointerdown','keydown','wheel','input'])window.addEventListener(type,e=>{
-if(e.isTrusted&&connected&&checkIdle())last=Date.now()
+const sessionKey='dianming-web:session',limit=7200000
+let last=0,expired=false
+function savedLogin(){
+try{let v=JSON.parse(sessionStorage.getItem(sessionKey));if(v&&v.at<=Date.now()&&Date.now()-v.at<limit)return v;sessionStorage.removeItem(sessionKey)}catch{}
+}
+function remember(){
+last=Date.now()
+try{sessionStorage.setItem(sessionKey,JSON.stringify({at:last,token}))}catch{$('cloud').textContent='浏览器禁止保存会话'}
+}
+function signout(){
+expired=true;connected=false;token=''
+try{sessionStorage.removeItem(sessionKey)}catch{}
+document.querySelector('main').hidden=true
+location.reload()
+}
+function checkIdle(){
+if(expired)return false
+if(connected&&Date.now()-last>=limit){signout();return false}
+return true
+}
+for(let type of ['pointerdown','pointermove','keydown','wheel','touchstart','input'])window.addEventListener(type,e=>{
+if(!e.isTrusted||!connected)return
+if(!checkIdle()){e.stopImmediatePropagation();return}
+if(type!=='pointermove'||Date.now()-last>=1000)remember()
 },true)
 setInterval(checkIdle,1000)
-$('importLocal').onclick=()=>{if(me?.role==='admin'&&!sha&&!dirty)$('file').click()}
-async function api(url,opts={}){
-let activity=last>sentActivity&&connected
-let r=await fetch(url,{...opts,cache:'no-store',headers:{'Content-Type':'application/json','X-Classbook':'1',...(activity?{'X-Activity':'1'}:{})}})
-if(r.status===401&&connected&&!expired){expired=true;connected=false;location.reload()}
-let result=await r.json()
-if(!r.ok)throw Object.assign(Error(result.error||'请求失败'),{status:r.status})
-if(activity)sentActivity=last
-return result
+document.addEventListener('visibilitychange',checkIdle)
+window.addEventListener('pageshow',checkIdle)
+$('importLocal').onclick=()=>{if(!sha&&!dirty)$('file').click()}
+let token='',sha='',dirty=false,busy=false,conflict=false,connected=false
+const repo='https://api.github.com/repos/alanboys/dianming-data',path=repo+'/contents/classbook.json'
+async function api(url,opts={},raw=false){
+let r=await fetch(url,{...opts,cache:'no-store',redirect:'error',headers:{Authorization:'Bearer '+token,Accept:raw?'application/vnd.github.raw+json':'application/vnd.github+json','Content-Type':'application/json'}})
+if(expired)throw Error('会话已结束');if(!r.ok)throw Object.assign(Error('GitHub '+r.status),{status:r.status})
+return r.json()
 }
-async function readCloud(){return api('/api/data?since='+encodeURIComponent(sha))}
+async function readCloud(){
+let info=await api(repo)
+if(!info.private)throw Error('同步仓库必须为私有')
+let file
+try{file=await api(path)}catch(e){if(e.status===404&&!sha)return {sha:'',value:{classes:[],students:[],schedules:[]}};throw e}
+if(file.sha===sha)return {sha}
+let value=file.content?JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(file.content),c=>c.charCodeAt(0)))):await api(repo+'/git/blobs/'+file.sha,{},true)
+if(!Array.isArray(value.classes)||!Array.isArray(value.students))throw Error('数据格式无效')
+return {sha:file.sha,value}
+}
 function persist(next){
-if(me?.role!=='admin'&&(busy||dirty)){alert('正在保存，请等待同步完成再操作。');return false}
-if(!connected||conflict||me?.role==='parent'){alert('请先备份并重新连接');return false}
+if(!connected||conflict){alert('请先备份并重新连接');return false}
 data=next;dirty=true;sync();return true
 }
 function stopConflict(){
@@ -589,9 +609,11 @@ data=remote.value;sha=remote.sha;$('migration').hidden=!!sha;current='';render()
 }
 while(dirty){
 $('cloud').textContent='同步中，请勿关闭'
-let snapshot=JSON.stringify(data)
-let res=await api('/api/data',{method:'PUT',body:JSON.stringify({sha,value:JSON.parse(snapshot)})})
-sha=res.sha;let changed=JSON.stringify(data)!==snapshot;if(!changed){data=res.value;if(me.role==='teacher')showRoll();else render()}$('migration').hidden=true;dirty=changed
+let snapshot=JSON.stringify(data),bytes=new TextEncoder().encode(snapshot),bin=''
+for(let i=0;i<bytes.length;i+=16384)bin+=String.fromCharCode(...bytes.subarray(i,i+16384))
+if(!(await api(repo)).private)throw Error('仓库非私有')
+let res=await api(path,{method:'PUT',body:JSON.stringify({message:'Update classbook',content:btoa(bin),sha:sha||undefined})})
+sha=res.content.sha;$('migration').hidden=true;dirty=JSON.stringify(data)!==snapshot
 }
 $('retry').hidden=true;$('cloud').textContent=sha?'已同步':'云端为空，请恢复本地备份'
 }catch(e){
@@ -599,52 +621,21 @@ if([409,422].includes(e.status))stopConflict()
 else{$('cloud').textContent=(dirty?'未保存，请备份并重试 ':'连接失败 ')+e.message;$('retry').hidden=false}
 }finally{busy=false}
 }
-function showAccount(session){
-me=session.user;data=session.value;sha=session.sha;connected=true;last=Date.now()
-$('login').hidden=true;document.querySelector('main').hidden=false;$('logout').hidden=false
-$('cloud').textContent=me.account+' · '+roleNames[me.role]
-$('userAdmin').hidden=me.role!=='admin'
-$('migration').hidden=me.role!=='admin'||!!sha
-document.querySelector('footer').hidden=me.role!=='admin'
-for(let id of ['settings','create','renewals','roll','add'])$(id).hidden=me.role!=='admin'&&!(id==='add'&&me.role==='instructor')&&!(id==='roll'&&me.role==='teacher')
-if(me.role==='teacher'){ $('back').hidden=true;for(let id of ['month','period','downloadMonth','allMonth'])$(id).parentElement.tagName==='LABEL'?$(id).parentElement.hidden=true:$(id).hidden=true;openRoll() }
-else if(me.role==='parent'){ $('exitWeek').hidden=true;$('openWeek').click() }
-render()
-}
-const roleNames={admin:'系统管理员',instructor:'教官',teacher:'教师',parent:'家长'}
 $('connect').onsubmit=async e=>{
-e.preventDefault();$('go').disabled=true
-try{showAccount(await api('/api/login',{method:'POST',body:JSON.stringify({account:$('account').value,password:$('password').value})}));$('password').value=''}
-catch(e){$('notice').textContent=e.message}finally{$('go').disabled=false}
+e.preventDefault();token=$('token').value.trim();$('token').value='';$('go').disabled=true
+try{
+if(!token.startsWith('github_pat_'))throw Error('请使用精细权限令牌')
+let r=await readCloud();data=r.value;sha=r.sha;connected=true;if(resumeAt){last=resumeAt;resumeAt=0;if(!checkIdle())return}else remember();$('migration').hidden=!!sha
+$('login').hidden=true;document.querySelector('main').hidden=false;$('logout').hidden=false
+$('cloud').textContent=sha?'已同步':'云端为空，请导入本地备份'
+render();setInterval(()=>{if(!document.hidden)sync()},30000)
+}catch(e){resumeAt=0;$('notice').textContent='连接失败，请检查令牌权限和网络。'+e.message;token=''}
+finally{$('go').disabled=false}
 }
 $('retry').onclick=sync
-$('logout').onclick=()=>{if(!dirty)signout();else alert('请先完成同步')}
-$('userAdmin').onclick=()=>{$('directory').hidden=true;$('userPage').hidden=false;listUsers()}
-$('closeUsers').onclick=()=>{$('userPage').hidden=true;$('directory').hidden=false}
-$('newUser').onclick=()=>editUser()
-async function listUsers(){
-let out=$('userRows');out.replaceChildren()
-try{for(let u of await api('/api/users'))el(out,'button',u.account+' · '+roleNames[u.role]+(u.enabled?'':'（已停用）'),'classCard',()=>editUser(u))}
-catch(e){el(out,'p',e.message)}
-}
-function editUser(u){
-let dialog=document.createElement('dialog'),form=document.createElement('form')
-dialog.append(form);document.body.append(dialog)
-let a=el(el(form,'label','账号或手机号'),'input','');a.required=true;a.value=u?.account||''
-let p=el(el(form,'label',u?'新密码（留空保留）':'密码'),'input','');p.type='password';p.required=!u
-let role=el(el(form,'label','角色'),'select','')
-for(let [id,label] of Object.entries(roleNames))el(role,'option',label).value=id
-role.value=u?.role||'instructor'
-let groups=el(form,'fieldset','');el(groups,'legend','家长可查看的班级')
-let choices=data.classes.map(g=>{let b=el(el(groups,'label',g),'input','');b.type='checkbox';b.checked=!!u?.groups?.includes(g);return [g,b]})
-let enabled=el(el(form,'label','账号可用'),'input','');enabled.type='checkbox';enabled.checked=u?.enabled??true
-el(form,'button','取消','',()=>dialog.close());el(form,'button','保存','primary').type='submit'
-let feedback=el(form,'p','')
-form.onsubmit=async e=>{e.preventDefault();try{await api('/api/users',{method:'POST',body:JSON.stringify({id:u?.id,account:a.value,password:p.value,role:role.value,enabled:enabled.checked,groups:choices.filter(([,b])=>b.checked).map(([g])=>g)})});dialog.close();listUsers()}catch(e){feedback.textContent=e.message}}
-dialog.onclose=()=>dialog.remove();dialog.showModal()
-}
-api('/api/session').then(showAccount).catch(()=>{})
-setInterval(()=>{if(connected&&!document.hidden)sync()},30000)
+$('logout').onclick=()=>{if(dirty)return alert('尚未同步，请先重试或导出备份。');signout()}
+let prior=savedLogin(),resumeAt=prior?.at||0
+if(prior){$('token').value=prior.token;prior=null;$('connect').requestSubmit()}
 window.addEventListener('beforeunload',e=>{if(dirty&&!expired){e.preventDefault();e.returnValue=''}})
 window.addEventListener('focus',()=>{if(connected&&!dirty)sync()})
 
