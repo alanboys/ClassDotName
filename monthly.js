@@ -23,12 +23,12 @@ return new Blob([...parts,...dir,new Uint8Array([...long(0x06054b50),...pack(0,0
 function compareStudentStatus(a,b){
   const rank = status => {
     if(status==='在学')return 0
-    if(status==='过期')return 1
-    if(status==='退课'||status==='退班')return 2
+    if(status==='退课'||status==='过期'||status==='退班')return 2
     return 3
   }
   return rank(a.status)-rank(b.status)
 }
+function isWithdrawn(s){return s.status==='退课'||s.status==='过期'}
 function monthLogs(g,month){
 let weekdays=timetable(g).filter(t=>/^周[一二三四五六日]$/.test(t[0])).map(t=>'日一二三四五六'.indexOf(t[0][1]))
 let dates=new Map()
@@ -53,8 +53,10 @@ band('新生社区.双语绘本阅读考勤表',1,27)
 band(month.slice(0,4)+'年'+Number(month.slice(5))+'月考勤/日期',3,19)
 for(let {g,logs} of blocks){
 let width=8+logs.length
-let people=new Map(data.students.filter(s=>s.group===g).map(s=>[s.id,s]))
-let days=logs.map(r=>new Map(r.entries.map(e=>{if(!people.has(e.id))people.set(e.id,e);return [e.id,e.mark]})))
+let students=data.students.filter(s=>s.group===g)
+let people=new Map(students.filter(s=>!isWithdrawn(s)).map(s=>[s.id,s]))
+let withdrawnIds=new Set(students.filter(s=>isWithdrawn(s)&&s.id).map(s=>s.id))
+let days=logs.map(r=>new Map(r.entries.filter(e=>!withdrawnIds.has(e.id)).map(e=>{if(!people.has(e.id))people.set(e.id,e);return [e.id,e.mark]})))
 let idx=['一班','二班','三班','四班','五班','六班','七班'].indexOf(g)
 band(g+'  '+timetable(g).filter(x=>x[0]).map(([d,a,b])=>d+' '+a+'–'+b).join('    '),idx===1?20:idx===4?28:5,21)
 let top=rows.length+1
