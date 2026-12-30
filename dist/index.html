@@ -60,9 +60,9 @@ body:has(#weekly:not([hidden])){background:#edf3f8}
 @media print{body:has(#weekly:not([hidden])) :is(header,footer,.weekTools){display:none}#weekly{print-color-adjust:exact}.weekDay{grid-template-columns:54px 1fr;break-inside:avoid;gap:8px;padding-top:8px}.weekCards{grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}.weekCard{font-size:9pt;padding:5px;line-height:1.3}.weekCard h3,.dayName,.weekCard small{font-size:9pt}.weekTitle h1{font-size:15pt}}
 .weekTeacher{color:var(--ink);font-weight:600;margin-bottom:5px;font-size:.94em}.weekHeading{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}.teacherName{margin-left:auto;font-weight:bold}.weekTime{width:100%;font-size:.88em;white-space:pre-line}.dayName{font-size:15px;line-height:1.4;padding:10px 5px;text-wrap:balance}@media(max-width:650px){.dayName{font-size:14px;padding:6px 8px}}@media print{.dayName{font-size:9pt;padding:6px 10px}}#renewRows{background:white;border-radius:16px}#renewRows .rollrow{flex-wrap:wrap}#renewRows label{margin:0}</style>
 <header><svg width="38" height="38" viewBox="0 0 38 38"><rect width="38" height="38" rx="11" fill="#485cdb"/><path d="M7 10Q13 8 19 12Q25 8 31 10V27Q25 25 19 29Q13 25 7 27ZM19 12V29" fill="none" stroke="white" stroke-width="2"/></svg>班级名册<small id=cloud>尚未连接</small><button id=retry hidden>重试同步</button><button id=logout hidden>退出</button></header>
-<section id=login style="max-width:540px;margin:8vh auto;background:white;padding:28px;border-radius:18px"><h1>连接 Gitee 班级名册</h1><p>使用有权读写 alan_qiankun/ClassDotName 的 Gitee 私人令牌。仅在个人电脑上勾选记住令牌。手动退出会清除本机保存的令牌。</p><a href="https://gitee.com/profile/personal_access_tokens" target="_blank" rel="noreferrer">在 Gitee 创建私人令牌</a><form id=connect><label>访问令牌<input type=password autocomplete=off required id=token></label><label style="display:flex;align-items:center;gap:8px"><input type=checkbox id=keepToken style="width:auto;margin:0">记住令牌，下次自动登录</label><button class=primary id=go>连接并同步</button></form><p id=notice></p></section><main hidden><section id=migration hidden style="background:#e8efff;padding:20px;border-radius:14px;margin-bottom:20px"><h3>从本地版迁移数据</h3><p>请在原电脑、原浏览器打开本地版，点击页面底部的“导出备份”。然后在这里选择刚导出的 JSON 文件，确认后等待顶部显示“已同步”。</p><button class=primary id=importLocal>选择本地名册备份</button></section><section id=exportPage hidden><div class=row><h1>导出签到表</h1><button id=closeExport>返回课堂点名</button></div><div class=row><label>选择月份<input id=exportMonth type=month></label></div><h3>选择班级（可多选）</h3><div id=exportGroups class=row></div><div class=row><button id=selectAllExport>全选</button><button id=clearAllExport>清空</button><span id=exportSelectionCount></span></div><p>可自由组合班级，选中的班级会合并到同一份签到表。节假日自动跳过，课次和日期按排课计算。</p><div class=actions><button class=primary id=generateExport>生成签到表</button></div></section><section id=weekly hidden><div class="row weekTools"><button id=exitWeek>← 返回学生管理</button><select id=scope aria-label="名单范围"><option value="all">全部学生</option><option value="active">仅在学</option></select><button id=printWeek>打印课表</button></div><div class=weekTitle><h1>双语班级每周课程与学生名单</h1><div id=weekStats></div></div><div id=weekRows></div></section><section hidden id=renewPage><div class=row><h1>续费列表</h1><button id=closeRenew>返回学生管理</button></div><p>显示剩余 2 次及以下的学员，不含退班。续费后在原有余课上追加，过期学员恢复在学。</p><div id=renewRows></div></section><section hidden id=profile><button id=returnList>← 返回学生管理</button></section><section id=directory><div class=row><h1>学生管理</h1><button hidden id=uploadData>上传数据</button><button hidden id=downloadData>下载数据</button><button id=renewals>续费列表</button><button id=openWeek>每周课表</button><button id=roll class=active>课堂点名</button><button id=settings>班级设置</button><button id=create>＋ 新建班级</button><button class=primary id=add>＋ 添加学生</button></div>
+<section id=login style="max-width:540px;margin:8vh auto;background:white;padding:28px;border-radius:18px"><h1>连接 GitHub 班级名册</h1><p>使用有权读写 alanboys/ClassDotName 的 GitHub Personal Access Token。私有仓库令牌需具有该仓库的 Contents 读写权限。仅在个人电脑上勾选记住令牌。手动退出会清除本机保存的令牌。</p><a href="https://github.com/settings/personal-access-tokens" target="_blank" rel="noreferrer">创建 GitHub Personal Access Token</a><form id=connect><label>访问令牌<input type=password autocomplete=off required id=token></label><label style="display:flex;align-items:center;gap:8px"><input type=checkbox id=keepToken style="width:auto;margin:0">记住令牌，下次自动登录</label><button class=primary id=go>连接并同步</button></form><p id=notice></p></section><main hidden><section id=migration hidden style="background:#e8efff;padding:20px;border-radius:14px;margin-bottom:20px"><h3>从本地版迁移数据</h3><p>请在原电脑、原浏览器打开本地版，点击页面底部的“导出备份”。然后在这里选择刚导出的 JSON 文件，确认后等待顶部显示“已同步”。</p><button class=primary id=importLocal>选择本地名册备份</button></section><section id=exportPage hidden><div class=row><h1>导出签到表</h1><button id=closeExport>返回课堂点名</button></div><div class=row><label>选择月份<input id=exportMonth type=month></label></div><h3>选择班级（可多选）</h3><div id=exportGroups class=row></div><div class=row><button id=selectAllExport>全选</button><button id=clearAllExport>清空</button><span id=exportSelectionCount></span></div><p>可自由组合班级，选中的班级会合并到同一份签到表。节假日自动跳过，课次和日期按排课计算。</p><div class=actions><button class=primary id=generateExport>生成签到表</button></div></section><section id=weekly hidden><div class="row weekTools"><button id=exitWeek>← 返回学生管理</button><select id=scope aria-label="名单范围"><option value="all">全部学生</option><option value="active">仅在学</option></select><button id=printWeek>打印课表</button></div><div class=weekTitle><h1>双语班级每周课程与学生名单</h1><div id=weekStats></div></div><div id=weekRows></div></section><section hidden id=renewPage><div class=row><h1>续费列表</h1><button id=closeRenew>返回学生管理</button></div><p>显示剩余 2 次及以下的学员（退班除外）；退课学员也会列入续费，续费后恢复在学。</p><div id=renewRows></div></section><section hidden id=profile><button id=returnList>← 返回学生管理</button></section><section id=directory><div class=row><h1>学生管理</h1><button hidden id=uploadData>上传数据</button><button hidden id=downloadData>下载数据</button><button id=renewals>续费列表</button><button id=openWeek>每周课表</button><button id=roll class=active>课堂点名</button><button id=settings>班级设置</button><button id=create>＋ 新建班级</button><button class=primary id=add>＋ 添加学生</button></div>
 <input type=search id=search placeholder="搜索中文姓名或英文名" aria-label="搜索学生">
-<nav id=tabs></nav><div class=row><div id=count></div><select id=filter aria-label="按人员状态筛选"><option value="">全部状态</option><option>在学</option><option>过期</option><option>退班</option><option>未设置</option></select><div id=manage></div></div><section id=grid></section>
+<nav id=tabs></nav><div class=row><div id=count></div><select id=filter aria-label="按人员状态筛选"><option value="">全部状态</option><option>在学</option><option>退课</option><option>退班</option><option>未设置</option></select><div id=manage></div></div><section id=grid></section>
 </section>
 <section id=attendance hidden>
 <div class=row><h1>课堂点名</h1><button id=back>返回学生管理</button></div>
@@ -76,6 +76,9 @@ body:has(#weekly:not([hidden])){background:#edf3f8}
 const $=id=>document.getElementById(id),key='classbook-v1'
 let data={classes:[],students:[]},current='',submit
 function el(parent,tag,str,cls='',fn){let n=document.createElement(tag);n.textContent=str;n.className=cls;if(fn){n.type='button';n.onclick=fn}parent.append(n);return n}
+function canonicalStatus(status){return status==='过期'?'退课':status}
+function normalizeStudents(students){return students.map(s=>s.status==='过期'?{...s,status:'退课'}:s)}
+function isWithdrawn(s){return canonicalStatus(s.status)==='退课'}
 function portrait(parent,s){if(s.photo){el(parent,'img','','portrait').src=s.photo}else el(parent,'div',Array.from(s.name||s.en)[0],'portrait')}
 const importedClassData=[
 {groups:['01班','一班'],slots:[['周二','16:30','18:00'],['周四','16:30','18:00']],baselineDate:'2027-01-28',lesson:12,phaseNumber:1},
@@ -129,8 +132,7 @@ return en&&typeof cn==='string'?en+'（'+cn+'）':en
 function compareStudentStatus(a,b){
   const rank = status => {
     if(status==='在学')return 0
-    if(status==='过期')return 1
-    if(status==='退课'||status==='退班')return 2
+    if(status==='退课'||status==='过期'||status==='退班')return 2
     return 3
   }
   return rank(a.status)-rank(b.status)
@@ -138,7 +140,7 @@ function compareStudentStatus(a,b){
 function drawWeek(){
 let days=['周一周四','周二周四','周三周五','周六','周日']
 let colors=['#265e78','#1e7069','#505a91','#53657a','#895f40']
-let people=data.students.filter(s=>$('scope').value!=='active'||s.status==='在学')
+let people=data.students.filter(s=>!isWithdrawn(s)&&($('scope').value!=='active'||s.status==='在学'))
 let slots=[],total=0
 const order='一二三四五六日'
 for(let g of data.classes){
@@ -181,7 +183,7 @@ function remaining(s,total){
 return Math.max(0,Number(s?.creditLimit??total)-Number(s?.usedLessons||0))
 }
 function dueStudents(){
-return data.students.filter(s=>s.status!=='退班'&&remaining(s,classInfo(s.group).term)<=2)
+return data.students.filter(s=>s.status!=='退班'&&(isWithdrawn(s)||remaining(s,classInfo(s.group).term)<=2))
 }
 function extendCredit(s,count){
 let before=remaining(s,classInfo(s.group).term)
@@ -198,7 +200,7 @@ let term=Number(classInfo(s.group).term),left=remaining(s,term)
 let row=el(rows,'div','','rollrow')
 portrait(row,s)
 let title=el(row,'strong',[s.name,s.en].filter(Boolean).join(' / '))
-el(title,'small',s.group+' · '+s.status+' · 剩余 '+left+' 次')
+el(title,'small',s.group+' · '+canonicalStatus(s.status)+' · 剩余 '+left+' 次')
 let label=el(row,'label','追加课次')
 let input=el(label,'input','');input.type='number';input.min=1;input.max=9999;input.value=term;input.style.width='110px'
 el(row,'button','确认续费','primary',()=>{
@@ -216,12 +218,12 @@ drawRenewals()
 if(!$('weekly').hidden)drawWeek()
 let {classes,students}=data,q=$('search').value.trim().toLowerCase()
 for(let id of ['tabs','grid','manage'])$(id).replaceChildren()
-for(let c of ['',...classes])el($('tabs'),'button',(c||'全部班级')+' · '+students.filter(s=>!c||s.group===c).length,c===current?'active':'',()=>{current=c;render()})
+for(let c of ['',...classes])el($('tabs'),'button',(c||'全部班级')+' · '+students.filter(s=>(!c||s.group===c)&&(!c||!isWithdrawn(s))).length,c===current?'active':'',()=>{current=c;render()})
 if(current){
 el($('manage'),'button','班级设置','link',()=>group(current))
 el($('manage'),'button','删除班级','link danger',()=>{if(students.some(s=>s.group===current))return alert('请先将班内学生转班或移除。');if(confirm('删除空班级“'+current+'”？')&&persist({...data,schedules:data.schedules?.filter(t=>t.group!==current),classes:classes.filter(c=>c!==current)})){current='';render()}})
 }
-let list=students.filter(s=>(!current||current===s.group)&&(!$('filter').value||(s.status||'未设置')===$('filter').value)&&[s.name,s.en].some(v=>v.toLowerCase().includes(q)))
+let list=students.filter(s=>(!current||current===s.group&&!isWithdrawn(s))&&(!$('filter').value||canonicalStatus(s.status||'未设置')===$('filter').value)&&[s.name,s.en].some(v=>v.toLowerCase().includes(q)))
 $('count').textContent=(q?'找到 ':'共 ')+list.length+' 名学生'
 if(!list.length&&$('filter').value){let a=el($('grid'),'div','','empty');el(a,'p','当前条件下没有学生');el(a,'button','清除筛选','primary',()=>{$('filter').value='';$('search').value='';render()})}else if(!list.length){let a=el($('grid'),'div','','empty');el(a,'h3',q?'没有匹配的学生':classes.length?'还没有学生':'创建你的第一个班级');el(a,'p',q?'试试其他名字或切换班级':'添加学生后，这里会显示头像、中文名、英文名和班级。');el(a,'button',q?'清空搜索':classes.length?'添加学生':'新建班级','primary',()=>q?($('search').value='',render()):classes.length?student():group())}
 if(list.length){
@@ -235,7 +237,7 @@ let names=el(row,'span','')
 el(names,'strong',s.name||s.en)
 if(s.name&&s.en){el(names,'span',' / ','slash');el(names,'em',s.en)}
 el(row,'span',s.group)
-el(row,'span',s.status||'未设置','badge '+(s.status==='在学'?'green':s.status==='过期'?'orange':'gray'))
+el(row,'span',canonicalStatus(s.status||'未设置'),'badge '+(s.status==='在学'?'green':'gray'))
 el(row,'i','›')
 }
 }
@@ -371,13 +373,13 @@ let box=el(reset,'input','');box.type='checkbox';box.id='newTerm';box.style.widt
 }
 function student(s){if(!data.classes.length)return group()
 let photo=s?.photo||''
-modal(s?'个人详情':'添加学生','<div class=bio><div class=avatarTools><button id=choosePic type=button aria-label="选择或更换头像" title="选择或更换头像"><span id=preview></span><span class=plus>＋</span></button><input hidden id=pic type=file accept="image/*"><button type=button class=link id=clear>移除头像</button></div><div class=pair><label>中文姓名<input id=cn maxlength=50></label><label>英文名（选填）<input id=en maxlength=80></label><label>所属班级<select id=grade></select></label><label>任课老师<input id=teacher readonly placeholder="未设置"></label></div></div><div class=pair><label>学习状态<select id=status><option>在学</option><option>过期</option><option>退班</option><option value="">未设置</option></select></label></div><div class=pair><label>英文名中文译音<input id=reading maxlength=50 placeholder="选填，默认自动匹配"></label><label>小名<input id=nickname maxlength=40></label><label>联系方式<input id=phone type=tel maxlength=40></label></div><section id=schedule></section>',()=>{
+modal(s?'个人详情':'添加学生','<div class=bio><div class=avatarTools><button id=choosePic type=button aria-label="选择或更换头像" title="选择或更换头像"><span id=preview></span><span class=plus>＋</span></button><input hidden id=pic type=file accept="image/*"><button type=button class=link id=clear>移除头像</button></div><div class=pair><label>中文姓名<input id=cn maxlength=50></label><label>英文名（选填）<input id=en maxlength=80></label><label>所属班级<select id=grade></select></label><label>任课老师<input id=teacher readonly placeholder="未设置"></label></div></div><div class=pair><label>学习状态<select id=status><option>在学</option><option>退课</option><option>退班</option><option value="">未设置</option></select></label></div><div class=pair><label>英文名中文译音<input id=reading maxlength=50 placeholder="选填，默认自动匹配"></label><label>小名<input id=nickname maxlength=40></label><label>联系方式<input id=phone type=tel maxlength=40></label></div><section id=schedule></section>',()=>{
 let v={creditLimit:s?.creditLimit,renewalHistory:s?.renewalHistory,usedLessons:s?.usedLessons||0,reading:$('reading').value.trim(),nickname:$('nickname').value.trim(),phone:$('phone').value.trim(),id:s?.id||crypto.randomUUID(),name:$('cn').value.trim(),en:$('en').value.trim(),group:$('grade').value,status:$('status').value,photo}
 if(!v.name&&!v.en)return alert('请填写中文名或英文名。')
 
 if(persist({...data,students:s?data.students.map(x=>x===s?v:x):[v,...data.students]})){if(!s){$('filter').value='';current=v.group;}return true}
 })
-for(let k of ['nickname','phone','reading','status'])$(k).value=s?.[k]||(!s&&k==='status'?'在学':'');$('cn').value=s?.name||'';$('en').value=s?.en||''
+for(let k of ['nickname','phone','reading','status'])$(k).value=s&&k==='status'?canonicalStatus(s.status):s?.[k]||(!s&&k==='status'?'在学':'');$('cn').value=s?.name||'';$('en').value=s?.en||''
 for(let c of data.classes)el($('grade'),'option',c).value=c
 $('grade').value=s?.group||current||data.classes[0]
 function syncClass(){
@@ -402,7 +404,7 @@ $('pic').onchange=async e=>{let f=e.target.files[0];if(!f)return;$('save').disab
 $('create').onclick=()=>group();$('add').onclick=()=>student();$('filter').onchange=render;$('search').oninput=render
 $('backup').onclick=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(data)],{type:'application/json'}));a.download='班级名册-'+Date.now()+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
 $('restore').onclick=()=>$('file').click()
-$('file').onchange=async e=>{let f=e.target.files[0];if(!f)return;e.target.value='';try{let d=JSON.parse(await f.text());if(!Array.isArray(d.classes)||!d.classes.every(c=>typeof c==='string'&&c.trim())||new Set(d.classes).size!==d.classes.length||!Array.isArray(d.students)||!d.students.every(s=>typeof s.name==='string'&&(s.name.trim()||s.en)&&typeof s.en==='string'&&d.classes.includes(s.group)&&typeof s.photo==='string'&&(!s.photo||s.photo.startsWith('data:image/jpeg;base64,'))))throw Error();if(dirty||conflict||busy)return alert('正在同步或有待处理的修改，请稍后再试。');if(confirm((sha?'将用备份覆盖云端数据：':'将首次同步到私有仓库：')+' '+d.classes.length+' 个班级、'+d.students.length+' 名学生，继续吗？')&&persist(d)){migrateClasses();$('back').onclick();current='';$('filter').value='';$('search').value='';render()}}catch{alert('备份文件格式错误。')}}
+$('file').onchange=async e=>{let f=e.target.files[0];if(!f)return;e.target.value='';try{let d=JSON.parse(await f.text());if(!Array.isArray(d.classes)||!d.classes.every(c=>typeof c==='string'&&c.trim())||new Set(d.classes).size!==d.classes.length||!Array.isArray(d.students)||!d.students.every(s=>typeof s.name==='string'&&(s.name.trim()||s.en)&&typeof s.en==='string'&&d.classes.includes(s.group)&&typeof s.photo==='string'&&(!s.photo||s.photo.startsWith('data:image/jpeg;base64,'))))throw Error();d={...d,students:normalizeStudents(d.students)};if(dirty||conflict||busy)return alert('正在同步或有待处理的修改，请稍后再试。');if(confirm((sha?'将用备份覆盖云端数据：':'将首次同步到私有仓库：')+' '+d.classes.length+' 个班级、'+d.students.length+' 名学生，继续吗？')&&persist(d)){migrateClasses();$('back').onclick();current='';$('filter').value='';$('search').value='';render()}}catch{alert('备份文件格式错误。')}}
 function zipFiles(files){
 let parts=[],dir=[],offset=0,size=0
 function pack(...nums){let a=[];for(let n of nums)a.push(n&255,n>>>8&255);return a}
@@ -490,6 +492,21 @@ let slots=timetable(g).filter(s=>/^周[一二三四五六日]$/.test(s[0])&&s[1]
 if(!slots.length)return g+'  待排课'
 return g+'  '+[...new Set(slots.map(s=>s[0]))].join('/')+' '+[...new Set(slots.map(s=>s[1]+'–'+s[2]))].join('     ')
 }
+function fitExportPage(pageRows,pageHeight){
+let total=pageRows.reduce((sum,row)=>sum+row.height,0)
+for(let row of pageRows.filter(row=>row.kind==='subtotal')){
+if(total<=pageHeight)break
+row.hidden=true;total-=row.height
+}
+if(total>pageHeight){
+let contentRows=pageRows.filter(row=>row.kind==='content')
+let contentHeight=contentRows.reduce((sum,row)=>sum+row.height,0)
+if(contentHeight){
+let scale=Math.max(0,(pageHeight-(total-contentHeight))/contentHeight)
+for(let row of contentRows)row.height=Math.floor(row.height*scale*100)/100
+}
+}
+}
 function monthFiles(group,month){
 let classList=Array.isArray(group)?group:(group?[group]:data.classes)
 let blocks=classList.map(g=>{
@@ -498,15 +515,15 @@ return {g,days,lessons:days.length?lessonMap(g,[month]):{}}
 }).filter(b=>b.days.length)
 if(!blocks.length)return null
 let width=5+Math.max(...blocks.map(b=>b.days.length))
-let students=data.students.filter(s=>classList.includes(s.group))
+let students=data.students.filter(s=>classList.includes(s.group)&&!isWithdrawn(s))
 let displayWidth=value=>Array.from(String(value||'')).reduce((n,c)=>n+(/[^\u0000-\u00ff]/.test(c)?2:1),0)
 let fieldWidth=(field,min,max)=>Math.min(max,Math.max(min,...students.map(s=>displayWidth(s[field]))))
 let colWidths=[8,fieldWidth('name',10,16),fieldWidth('en',10,16),fieldWidth('nickname',8,14),fieldWidth('phone',12,16),...Array(width-5).fill(9)]
 let rows=[],merges=[],pageBreaks=[]
 function col(n){return n>26?'A'+String.fromCharCode(64+n-26):String.fromCharCode(64+n)}
-function line(values,styles,height=18){
+function line(values,styles,height=18,kind=''){
 let lines=Math.max(1,...values.map((v,i)=>Math.ceil(displayWidth(v)/colWidths[i])))
-rows.push({values,styles,height:Math.max(height,lines*18)})
+rows.push({values,styles,height:Math.max(height,lines*18),kind})
 }
 function band(text,style,height){
 let lines=Math.max(1,Math.ceil(displayWidth(text)/colWidths.reduce((sum,w)=>sum+w,0)))
@@ -525,26 +542,25 @@ let top=rows.length+1
 for(let j of [1,2,3,4,5])merges.push(col(j)+top+':'+col(j)+(top+1))
 line(['序号','姓名','英文名','小名','联系方式',...days.map(d=>lessons[d]?'第'+lessons[d]+'次':''),...Array(extra).fill('')],Array(w).fill(7),20)
 line(['','','','','',...days.map(d=>d.slice(5).split('-').map(Number).join('.')),...Array(extra).fill('')],Array.from({length:w},(_,i)=>i<5?7:10),18)
-let people=[...data.students.filter(s=>s.group===g)].sort(compareStudentStatus),n=0
+let people=[...data.students.filter(s=>s.group===g&&!isWithdrawn(s))].sort(compareStudentStatus),n=0
 let styles=Array.from({length:w},(_,i)=>i<5?12:13)
-for(let p of people)line([++n,p.name,p.en,p.nickname||p.nickName||p.smallName||'',p.phone||p.contact||p.mobile||p.tel||'',...days.map(()=>''),...Array(extra).fill('')],styles,22)
+for(let p of people)line([++n,p.name,p.en,p.nickname||p.nickName||p.smallName||'',p.phone||p.contact||p.mobile||p.tel||'',...days.map(()=>''),...Array(extra).fill('')],styles,22,'content')
 let blankRows=Math.min(2,Math.max(0,10-people.length))
-for(let i=0;i<blankRows;i++)line(Array(w).fill(''),Array(w).fill(37),22)
-line(['小计',...Array(w-1).fill('')],Array(w).fill(119),20)
+for(let i=0;i<blankRows;i++)line(Array(w).fill(''),Array(w).fill(37),22,'content')
+line(['小计',...Array(w-1).fill('')],Array(w).fill(119),20,'subtotal')
 if(bi<blocks.length-1&&bi%2===0)rows.push({values:[],styles:[],height:12})
 })
 let printableHeight=595.28-2*0.25*72,printableWidth=colWidths.reduce((sum,w)=>sum+w,0)
 let targetWidth=colWidths.slice(0,5).reduce((sum,w)=>sum+w,0)+10*9
 let pageHeight=printableHeight*Math.min(1,printableWidth/targetWidth),pageStarts=[0,...pageBreaks]
-pageStarts.forEach((start,i)=>{
-let end=pageStarts[i+1]??rows.length,total=rows.slice(start,end).reduce((sum,row)=>sum+row.height,0)
-let scale=Math.min(1,pageHeight/total)
-for(let j=start;j<end;j++)rows[j].height=Math.floor(rows[j].height*scale*100)/100
-})
+for(let i=0;i<pageStarts.length;i++){
+let start=pageStarts[i],end=pageStarts[i+1]??rows.length
+fitExportPage(rows.slice(start,end),pageHeight)
+}
 let ns='http://schemas.openxmlformats.org/',ss=ns+'spreadsheetml/2006/main',rel=ns+'officeDocument/2006/relationships'
 let links=(type,path)=>'<Relationships xmlns="'+ns+'package/2006/relationships"><Relationship Id="rId1" Type="'+rel+'/'+type+'" Target="'+path+'"/></Relationships>'
 let esc=s=>String(s||'').replace(/[\x00-\x08\x0b\x0c\x0e-\x1f]/g,'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
-let body=rows.map(({values,styles,height},i)=>'<row r="'+(i+1)+'" ht="'+height+'" customHeight="1">'+Array.from({length:styles.length===1?width:styles.length},(_,j)=>{
+let body=rows.map(({values,styles,height,hidden},i)=>'<row r="'+(i+1)+'" ht="'+height+'" customHeight="1"'+(hidden?' hidden="1"':'')+'>'+Array.from({length:styles.length===1?width:styles.length},(_,j)=>{
 let v=values[j],tag='<c r="'+col(j+1)+(i+1)+'" s="'+(styles[j]??styles[0])+'"'
 return v===''||v==null?tag+'/>':typeof v==='number'?tag+'><v>'+v+'</v></c>':tag+' t="inlineStr"><is><t>'+esc(v)+'</t></is></c>'
 }).join('')+'</row>').join('')
@@ -717,7 +733,7 @@ sheet.replaceChildren();$('finish').replaceChildren()
 if(date&&!allowedDay(date)){$('totals').textContent='只能选择今天或之前的日期';return}
 if(!date){$('totals').textContent='请选择上课日期';return}
 let rolls=data.rolls||[],record=rolls.find(r=>r.group===group&&r.date===date)
-let people=data.students.filter(s=>s.group===group)
+let people=data.students.filter(s=>s.group===group&&!isWithdrawn(s))
 if(!scheduledDay(group,date)){$('totals').textContent='这天没有固定排课，请选择该班上课日期';return}
 let phase=stageForDate(group,date)
 let entries=record?.entries||[]
@@ -727,7 +743,10 @@ if(!allowedDay(date)||!scheduledDay(group,date)||group!==$('room').value||record
 if(conflict){alert('数据已在其他页面更新，请刷新页面。');return false}
 return true
 }
-for(let e of entries)if(!people.some(s=>s.id===e.id))people.push({...e,status:'历史记录'})
+for(let e of entries)if(!people.some(s=>s.id===e.id)){
+let student=data.students.find(s=>s.id===e.id)
+if(!student||!isWithdrawn(student))people.push({...student,...e,status:student?.status||'历史记录'})
+}
 
 for(let s of people.sort(compareStudentStatus)){
 let row=el(sheet,'div','','rollrow')
@@ -774,9 +793,9 @@ $('back').onclick=()=>{$('attendance').hidden=true;$('directory').hidden=false;r
 
 
 
-const sessionKey='classdotname:gitee:session',limit=7200000
+const sessionKey='classdotname:github:session',limit=7200000
 let last=0,expired=false
-const persistentKey='classdotname:gitee:remembered'
+const persistentKey='classdotname:github:remembered'
 let persistent=false
 function forgetLogin(){
   try{localStorage.removeItem(persistentKey)}catch{}
@@ -834,37 +853,38 @@ document.addEventListener('visibilitychange',checkIdle)
 window.addEventListener('pageshow',checkIdle)
 $('importLocal').onclick=()=>{if(!sha&&!dirty)$('file').click()}
 let token='',sha='',dirty=false,busy=false,conflict=false,connected=false
-const repo='https://gitee.com/api/v5/repos/alan_qiankun/ClassDotName'
+const repo='https://api.github.com/repos/alanboys/ClassDotName'
 const path=repo+'/contents/classbook.json'
 async function api(url,opts={}){
-  const headers={Authorization:'Bearer '+token,Accept:'application/json'}
+  const headers={Authorization:'Bearer '+token,Accept:'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28'}
   if(opts.body)headers['Content-Type']='application/json'
   const response=await fetch(url,{...opts,headers,cache:'no-store',redirect:'error',credentials:'omit',referrerPolicy:'no-referrer'})
   if(expired)throw Error('会话已结束')
   if(response.status===401)forgetLogin()
   if(!response.ok){
-    const messages={401:'Gitee 令牌无效或已过期',403:'请检查令牌的仓库权限',404:'请检查私有仓库和名册访问权限',429:'请求过于频繁，请稍后重试'}
-    throw Object.assign(Error(messages[response.status]||'Gitee '+response.status),{status:response.status})
+    const messages={401:'GitHub 令牌无效或已过期',403:'请检查令牌的仓库权限或 API 限额',404:'请检查私有仓库、名册文件和令牌访问权限',409:'云端版本冲突，请重新连接',422:'请求参数无效或云端版本已变化',429:'请求过于频繁，请稍后重试'}
+    throw Object.assign(Error(messages[response.status]||'GitHub '+response.status),{status:response.status})
   }
   return response.json()
 }
 async function readCloud(){
   const info=await api(repo)
-  if(info.private!==true)throw Error('名册仓库必须为私有')
-  const file=await api(path+'?ref=master')
+  if(!info.private)throw Error('名册仓库必须为私有')
+  const file=await api(path+'?ref=main')
   if(!file.sha)throw Error('未取得名册版本')
   if(file.sha===sha)return {sha}
-  const blob=file.content?file:await api(repo+'/git/blobs/'+encodeURIComponent(file.sha))
-  const bytes=Uint8Array.from(atob(blob.content),c=>c.charCodeAt(0))
+  const bytes=Uint8Array.from(atob(file.content.replace(/\n/g,'')),c=>c.charCodeAt(0))
   const value=JSON.parse(new TextDecoder().decode(bytes))
   if(!Array.isArray(value.classes)||!Array.isArray(value.students))throw Error('名册格式无效')
-  return {sha:file.sha,value}
+  const students=normalizeStudents(value.students)
+  const statusesChanged=students.some((student,index)=>student!==value.students[index])
+  return {sha:file.sha,value:statusesChanged?{...value,students}:value,statusesChanged}
 }
 async function writeCloud(content,version){
   if(!version)throw Error('请先读取名册')
   const info=await api(repo)
-  if(info.private!==true)throw Error('名册仓库必须为私有')
-  const body=JSON.stringify({branch:'master',message:'Update classbook',content,sha:version})
+  if(!info.private)throw Error('名册仓库必须为私有')
+  const body=JSON.stringify({branch:'main',message:'Update classbook',content,sha:version})
   const result=await api(path,{method:'PUT',body})
   if(!result.content?.sha)throw Error('未取得保存版本，请重新连接核对')
   return result
@@ -886,7 +906,7 @@ let remote=await readCloud()
 if(remote.sha!==sha){
 if(dirty)return stopConflict()
 if(!$('profile').hidden||!$('attendance').hidden){$('cloud').textContent='其他电脑已更新，请返回首页同步';return}
-data=remote.value;sha=remote.sha;$('migration').hidden=!!sha;current='';render()
+data=remote.value;sha=remote.sha;dirty=!!remote.statusesChanged;$('migration').hidden=!!sha;current='';render()
 }
 }
 while(dirty){
@@ -905,11 +925,11 @@ else{$('cloud').textContent=(dirty?'未保存，请备份并重试 ':'连接失�
 $('connect').onsubmit=async e=>{
 e.preventDefault();token=$('token').value.trim();$('token').value='';$('go').disabled=true
 try{
-if(!token||/^(github_|gh[pousr]_)/i.test(token))throw Error('请输入 Gitee 私人令牌')
-let r=await readCloud();data=r.value;sha=r.sha;connected=true;migrateClasses();saveLoginChoice();if(resumeAt){last=resumeAt;resumeAt=0;if(!checkIdle())return}else remember();$('migration').hidden=!!sha
+if(!token)throw Error('请输入 GitHub Personal Access Token')
+let r=await readCloud();data=r.value;sha=r.sha;connected=true;migrateClasses();dirty=dirty||!!r.statusesChanged;saveLoginChoice();if(resumeAt){last=resumeAt;resumeAt=0;if(!checkIdle())return}else remember();$('migration').hidden=!!sha
 $('login').hidden=true;document.querySelector('main').hidden=false;$('logout').hidden=false
 $('cloud').textContent=sha?'已同步':'云端为空，请导入本地备份'
-render();setInterval(()=>{if(!document.hidden)sync()},30000)
+render();if(dirty)sync();setInterval(()=>{if(!document.hidden)sync()},30000)
 }catch(e){if(e.status===401)forgetLogin();resumeAt=0;$('notice').textContent='连接失败，请检查令牌权限和网络。'+e.message;token=''}
 finally{$('go').disabled=false}
 }
