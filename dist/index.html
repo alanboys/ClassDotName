@@ -922,7 +922,7 @@ $('connect').onsubmit=async e=>{
 e.preventDefault();token=$('token').value.trim();$('token').value='';$('go').disabled=true
 try{
 if(!token)throw Error('请输入 GitHub Personal Access Token')
-let r=await readCloud();data=r.value;sha=r.sha;connected=true;migrateClasses();dirty=dirty||!!r.statusesChanged;saveLoginChoice();if(resumeAt){last=resumeAt;resumeAt=0;if(!checkIdle())return}else remember();$('migration').hidden=!!sha
+let r=await readCloud();data=r.value;sha=r.sha;connected=true;saveLoginChoice();if(resumeAt){last=resumeAt;resumeAt=0;if(!checkIdle())return}else remember();migrateClasses();dirty=dirty||!!r.statusesChanged;$('migration').hidden=!!sha
 $('login').hidden=true;document.querySelector('main').hidden=false;$('logout').hidden=false
 $('cloud').textContent=sha?'已同步':'云端为空，请导入本地备份'
 render();if(dirty)sync();setInterval(()=>{if(!document.hidden)sync()},30000)
